@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alex — Senior PHP / Laravel Backend Developer</title>
+  <meta name="description" content="Senior PHP / Laravel Backend Developer (10+ Years) — PHP 8, Laravel, PostgreSQL, MySQL, Redis, Docker, High-Load & AdTech." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --tag-bg: #f1f5f9;
+      --tag-text: #1e293b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 15px;
+      padding: 28px 16px 56px;
+    }
+    .toolbar {
+      max-width: 860px;
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .page {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 40px 44px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 22px;
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .handle { color: var(--muted); font-weight: 400; font-size: 18px; }
+    .role {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .subrole {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .meta a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px solid var(--border);
+    }
+    .meta a:hover { color: var(--accent); border-color: var(--accent); }
+    section { margin-bottom: 26px; }
+    section:last-child { margin-bottom: 0; }
+    h2 {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    p { margin-bottom: 10px; }
+    p:last-child { margin-bottom: 0; }
+    ul { padding-left: 20px; margin-bottom: 10px; }
+    li { margin-bottom: 6px; }
+    .stack-grid {
+      display: grid;
+      grid-template-columns: 185px 1fr;
+      gap: 8px 16px;
+      font-size: 14.5px;
+    }
+    .stack-label { font-weight: 600; color: var(--text); }
+    .stack-val { color: var(--muted); }
+    .exp-block { margin-bottom: 16px; }
+    .exp-block:last-child { margin-bottom: 0; }
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 12px;
+    }
+    .proj {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 15px;
+      background: #fcfdff;
+    }
+    .proj a {
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 14.5px;
+    }
+    .proj a:hover { text-decoration: underline; }
+    .proj p {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+    [data-lang] { display: none; }
+    body.lang-ru [data-lang="ru"] { display: block; }
+    body.lang-en [data-lang="en"] { display: block; }
+    body.lang-ru span[data-lang="ru"], body.lang-en span[data-lang="en"] { display: inline; }
+
+    @media (max-width: 640px) {
+      .page { padding: 24px 20px; }
+      .stack-grid { grid-template-columns: 1fr; gap: 2px; }
+      .stack-val { margin-bottom: 8px; }
+    }
+    @media print {
+      body { background: #fff; padding: 0; font-size: 13px; }
+      .toolbar { display: none !important; }
+      .page {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        max-width: 100%;
+      }
+      .proj { break-inside: avoid; }
+      a { color: var(--text) !important; text-decoration: none !important; }
+    }
+  </style>
+</head>
+<body class="lang-ru">
+  <div class="toolbar">
+    <button class="btn active" id="btn-ru" onclick="setLang('ru')">RU</button>
+    <button class="btn" id="btn-en" onclick="setLang('en')">EN</button>
+    <button class="btn" onclick="window.print()">
+      <span data-lang="ru">Сохранить в PDF</span>
+      <span data-lang="en">Save as PDF</span>
+    </button>
+  </div>
+
+  <main class="page">
+    <header>
+      <h1>Alex <span class="handle">(@alexlimon404)</span></h1>
+      <div class="role">
+        <span data-lang="ru">Senior PHP / Laravel Backend Developer (10+ лет опыта)</span>
+        <span data-lang="en">Senior PHP / Laravel Backend Developer (10+ Years)</span>
+      </div>
+      <div class="subrole">
+        <span data-lang="ru">PHP 8 · Laravel · PostgreSQL / MySQL · Redis · Docker · Queues · High-Load &amp; AdTech &nbsp;|&nbsp; Дополнительно: Vue / React / TS · Go</span>
+        <span data-lang="en">PHP 8 · Laravel · PostgreSQL / MySQL · Redis · Docker · Queues · High-Load &amp; AdTech &nbsp;|&nbsp; Also: Vue / React / TS · Go</span>
+      </div>
+      <div class="meta">
+        <span>GitHub: <a href="https://github.com/alexlimon404" target="_blank" rel="noopener">github.com/alexlimon404</a></span>
+        <span>Telegram: <a href="https://t.me/bitbuynow" target="_blank" rel="noopener">@bitbuynow</a></span>
+        <span data-lang="ru">100% Remote · Full-time / B2B / USDT</span>
+        <span data-lang="en">100% Remote · Full-time / B2B Contractor / Crypto (USDT)</span>
+      </div>
+    </header>
+
+    <!-- RU CONTENT -->
+    <div data-lang="ru">
+      <section>
+        <h2>О себе</h2>
+        <p>Senior Backend-разработчик с <strong>10+ годами коммерческого опыта</strong> на <strong>PHP</strong> (основной стек — <strong>Laravel</strong>, реляционные БД, очереди, кеширование, API-интеграции и high-load).</p>
+        <p>Специализируюсь на разработке и поддержке надёжных, нагруженных веб-систем: трекеры трафика (TDS), партнёрские и аналитические платформы, админ-панели, биллинг/API-интеграции (постбеки, вебхуки), прокси- и сетевая инфраструктура. Беру задачи «под ключ» — от проектирования схемы БД и оптимизации SQL до деплоя в Docker/Linux и продакшн-поддержки.</p>
+        <p>Активно использую современные <strong>AI-инструменты и агентские workflow</strong> (<strong>Claude / Claude Code, Antigravity, OpenCode</strong> и др.) в повседневной разработке (прототипирование, рефакторинг, тесты, ревью), фокусируясь на архитектуре, производительности и отказоустойчивости.</p>
+      </section>
+
+      <section>
+        <h2>Ключевой стек</h2>
+        <div class="stack-grid">
+          <div class="stack-label">Backend (основной)</div>
+          <div class="stack-val">PHP 8.x, Laravel (до Laravel 12), Lumen, Sanctum, Laravel Horizon, Filament (Livewire), Inertia.js, REST API, webhooks / postbacks, OOP / SOLID</div>
+
+          <div class="stack-label">БД и High-Load</div>
+          <div class="stack-val">MySQL, PostgreSQL (проектирование схем, оптимизация запросов, партиционирование больших таблиц), Redis (кеширование, очереди, rate limiting), SQLite</div>
+
+          <div class="stack-label">Очереди</div>
+          <div class="stack-val">Laravel Queues / Horizon, RabbitMQ</div>
+
+          <div class="stack-label">Инфраструктура</div>
+          <div class="stack-val">Linux (Ubuntu — основная рабочая ОС; администрирование серверов, SSH, systemd, Nginx, Bash), macOS, Docker, Git, CI/CD, Makefile</div>
+
+          <div class="stack-label">AI-инструменты</div>
+          <div class="stack-val">Claude / Claude Code, Antigravity, OpenCode и другие агентские workflow (прототипирование, рефакторинг, тесты, код-ревью)</div>
+
+          <div class="stack-label">Дополнительно</div>
+          <div class="stack-val">Frontend: Vue 3, React, TypeScript, Tailwind CSS, Vite · Go (прикладной уровень: прокси, сетевые воркеры, демоны) · Flutter (Dart), Chrome &amp; GNOME Extensions</div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Опыт и ключевые направления</h2>
+        <div class="exp-block">
+          <h3>1. Трекеры трафика (TDS), аналитика и High-Load (PHP / Laravel, PostgreSQL, Redis)</h3>
+          <ul>
+            <li>Проектирование и разработка систем распределения трафика (TDS): приём и маршрутизация кликов, редиректы на офферы/лендинги, обработка постбеков, учёт конверсий и статистики.</li>
+            <li>Работа с большими объёмами записей: партиционирование таблиц (<code>clicks</code>, <code>stats</code>) в PostgreSQL, асинхронная обработка через Redis и Laravel Horizon.</li>
+            <li>Разработка полнофункциональных админ-панелей на Laravel 12 + Filament 5 + Vue 3 / Inertia.js.</li>
+          </ul>
+        </div>
+        <div class="exp-block">
+          <h3>2. Финтех, партнёрские программы, биллинг и API-интеграции (PHP / Laravel)</h3>
+          <ul>
+            <li>Разработка и поддержка международной финтех / краудинвестинговой платформы (NDA): личный кабинет, биллинг, партнёрская/реферальная программа (начисление комиссий, выплаты, аналитика).</li>
+            <li>Проектирование REST API, интеграция с платёжными шлюзами (фиат/крипто), внешними сервисами, рекламными и партнёрскими сетями.</li>
+            <li>Разработка панелей управления инфраструктурой (RBAC, инвентаризация, мониторинг, Telegram-боты).</li>
+          </ul>
+        </div>
+        <div class="exp-block">
+          <h3>3. Сети, прокси, безопасность и утилиты (Linux, PHP, Go, JS)</h3>
+          <ul>
+            <li>Работа с прокси-инфраструктурой (SOCKS5 / HTTP-прокси, туннелирование, WireGuard / AmneziaWG, мониторинг пиров).</li>
+            <li>Разработка распределённых сканеров и OSINT-инструментов (управляющий сервер на Laravel + внешние воркеры на Go, браузерные расширения).</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Избранные open-source проекты на GitHub</h2>
+        <div class="projects">
+          <div class="proj">
+            <a href="https://github.com/alexlimon404/Argos" target="_blank" rel="noopener">Argos</a>
+            <p>Браузерное расширение для OSINT-разведки (IP, домены, хэши, CVE, email по 50+ Threat Intel платформам, авто-defang).</p>
+          </div>
+          <div class="proj">
+            <a href="https://github.com/alexlimon404/ollama-proxy" target="_blank" rel="noopener">ollama-proxy</a>
+            <p>Прозрачный логирующий и балансирующий прокси на Go для Ollama с веб-панелью и хранением логов в SQLite / PostgreSQL.</p>
+          </div>
+          <div class="proj">
+            <a href="https://github.com/alexlimon404/scanner-external-go" target="_blank" rel="noopener">scanner-external-go</a>
+            <p>Внешний Go-воркер для управляющего сервера на Laravel: распределённый TCP порт-скан и обогащение IP через Shodan InternetDB.</p>
+          </div>
+          <div class="proj">
+            <a href="https://github.com/alexlimon404/log-awg" target="_blank" rel="noopener">log-awg</a>
+            <p>Системный демон для сбора метрик и активности пиров AmneziaWG в PostgreSQL без дрейфа таймеров.</p>
+          </div>
+          <div class="proj">
+            <a href="https://github.com/alexlimon404/NetPulse" target="_blank" rel="noopener">NetPulse</a>
+            <p>Расширение для GNOME Shell (45–47) на JS для мониторинга скорости сети в реальном времени по интерфейсам.</p>
+          </div>
+          <div class="proj">
+            <a href="https://github.com/alexlimon404/ip-compass" target="_blank" rel="noopener">ip-compass</a>
+            <p>Многопоточная CLI-утилита на Go для массовой геолокации и анализа IP-адресов, доменов и URL.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- EN CONTENT -->
+    <div data-lang="en">
+      <section>
+        <h2>Summary</h2>
+        <p>Senior Backend Developer with <strong>10+ years of commercial experience</strong> building and scaling web applications in <strong>PHP</strong>, primarily with <strong>Laravel</strong>, relational databases, queues, caching, and third-party API integrations.</p>
+        <p>Specialized in reliable, high-load backend systems: traffic distribution systems (TDS), affiliate &amp; analytics platforms, admin panels, billing/postback/webhook pipelines, and proxy/network infrastructure. Comfortable owning delivery end-to-end — from database schema design and SQL optimization to Docker/Linux production deployment.</p>
+        <p>Actively leverage modern <strong>AI coding tools and agentic workflows</strong> (<strong>Claude / Claude Code, Antigravity, OpenCode</strong>, etc.) to accelerate prototyping, refactoring, testing, and code reviews while focusing on architecture, performance, and system resilience.</p>
+      </section>
+
+      <section>
+        <h2>Core Tech Stack</h2>
+        <div class="stack-grid">
+          <div class="stack-label">Backend (Primary)</div>
+          <div class="stack-val">PHP 8.x, Laravel (up to Laravel 12), Lumen, Sanctum, Laravel Horizon, Filament (Livewire), Inertia.js, REST APIs, webhooks / postbacks, OOP / SOLID</div>
+
+          <div class="stack-label">Databases &amp; High-Load</div>
+          <div class="stack-val">MySQL, PostgreSQL (schema design, query optimization, table partitioning), Redis (caching, queues, rate limiting), SQLite</div>
+
+          <div class="stack-label">Messaging &amp; Queues</div>
+          <div class="stack-val">Laravel Queues / Horizon, RabbitMQ</div>
+
+          <div class="stack-label">Infrastructure</div>
+          <div class="stack-val">Linux (Ubuntu as primary daily OS; server administration, SSH, systemd, Nginx, Bash), macOS, Docker, Git, CI/CD, Makefile</div>
+
+          <div class="stack-label">AI Tooling</div>
+          <div class="stack-val">Claude / Claude Code, Antigravity, OpenCode, and other agentic workflows (prototyping, refactoring, testing, code review)</div>
+
+          <div class="stack-label">Additional</div>
+          <div class="stack-val">Frontend: Vue 3, React, TypeScript, Tailwind CSS, Vite · Go (working knowledge: proxies, network workers, daemons) · Flutter (Dart), Chrome &amp; GNOME Extensions</div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Experience &amp; Key Domains</h2>
+        <div class="exp-block">
+          <h3>1. Traffic Distribution (TDS), Analytics &amp; High-Load (PHP / Laravel, PostgreSQL, Redis)</h3>
+          <ul>
+            <li>Designed and built traffic distribution systems (TDS): click routing, offer/landing redirects, postback processing, conversion tracking, and real-time reporting.</li>
+            <li>Handled high-volume datasets using PostgreSQL table partitioning (<code>clicks</code>, <code>stats</code>) and asynchronous processing with Redis &amp; Laravel Horizon.</li>
+            <li>Built full-featured admin dashboards with Laravel 12, Filament 5, and Vue 3 / Inertia.js.</li>
+          </ul>
+        </div>
+        <div class="exp-block">
+          <h3>2. FinTech, Affiliate Programs, Billing &amp; API Integrations (PHP / Laravel)</h3>
+          <ul>
+            <li>Developed and maintained an international FinTech / crowdinvesting platform (NDA): user portal, billing, and multi-tier affiliate/referral program (commissions, payouts, analytics).</li>
+            <li>Designed REST APIs and integrated payment gateways (fiat/crypto), external services, ad networks, and affiliate platforms.</li>
+            <li>Developed infrastructure management panels with RBAC, inventory tracking, monitoring, and Telegram bots.</li>
+          </ul>
+        </div>
+        <div class="exp-block">
+          <h3>3. Networking, Proxies, Security &amp; Tooling (Linux, PHP, Go, JS)</h3>
+          <ul>
+            <li>Worked with proxy infrastructure (SOCKS5 / HTTP proxies, tunneling, WireGuard / AmneziaWG peer monitoring).</li>
+            <li>Built distributed network scanners and OSINT tooling (Laravel control server + Go workers, browser extensions).</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Selected Open-Source Projects</h2>
+        <div class="projects">
+          <div class="proj">
+            <a href="https://github.com/alexlimon404/Argos" target="_blank" rel="noopener">Argos</a>
+            <p>OSINT reconnaissance browser extension — search IPs, domains, hashes, CVEs, and emails across 50+ Threat Intel platforms with auto-defang.</p>
+          </div>
+          <div class="proj">
+            <a href="https://github.com/alexlimon404/ollama-proxy" target="_blank" rel="noopener">ollama-proxy</a>
+            <p>Transparent logging &amp; load-balancing Go proxy for Ollama with a web admin panel and SQLite / PostgreSQL logging.</p>
+          </div>
+          <div class="proj">
+            <a href="https://github.com/alexlimon404/scanner-external-go" target="_blank" rel="noopener">scanner-external-go</a>
+            <p>External Go worker for a Laravel control server: distributed TCP port scanning and IP enrichment via Shodan InternetDB.</p>
+          </div>
+          <div class="proj">
+            <a href="https://github.com/alexlimon404/log-awg" target="_blank" rel="noopener">log-awg</a>
+            <p>Drift-free system daemon logging AmneziaWG VPN peer activity and traffic metrics into PostgreSQL.</p>
+          </div>
+          <div class="proj">
+            <a href="https://github.com/alexlimon404/NetPulse" target="_blank" rel="noopener">NetPulse</a>
+            <p>GNOME Shell extension (45–47) displaying real-time per-interface network upload/download speed.</p>
+          </div>
+          <div class="proj">
+            <a href="https://github.com/alexlimon404/ip-compass" target="_blank" rel="noopener">ip-compass</a>
+            <p>Multi-threaded Go CLI utility for bulk IP, domain, and URL geolocation and metadata analysis.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    function setLang(lang) {
+      document.body.className = 'lang-' + lang;
+      document.documentElement.lang = lang;
+      document.getElementById('btn-ru').classList.toggle('active', lang === 'ru');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      try { localStorage.setItem('cv_lang', lang); } catch (e) {}
+    }
+    (function init() {
+      const p = new URLSearchParams(location.search).get('lang');
+      const saved = (() => { try { return localStorage.getItem('cv_lang'); } catch (e) { return null; } })();
+      if (p === 'en' || p === 'ru') setLang(p);
+      else if (saved === 'en' || saved === 'ru') setLang(saved);
+    })();
+  </script>
+</body>
+</html>
